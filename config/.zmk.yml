@@ -1,0 +1,10 @@
+# ZMK Studio が編集する keymap を指定
+studio:
+  keymap: totem.keymap
+
+# GitHub Actions がビルドする board/shield の一覧
+boards:
+  - board: xiao_ble
+    shield: totem_left
+  - board: xiao_ble
+    shield: totem_right
