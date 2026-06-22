@@ -1,6 +1,7 @@
 include:
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_left
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     shield: totem_right
+# board renamed seeeduino_xiao_ble -> xiao_ble//zmk for ZMK Zephyr 4.1 (Dec 2025)
 # there is no settingsreset (needed) for the XIAO
