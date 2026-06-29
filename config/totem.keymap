@@ -6,6 +6,7 @@
 // Profiles 3,4,5 -> Windows layout    (right inner-3 top keys)
 // Each profile key (ADJ) switches the BT device AND loads the matching OS layout.
 // ADJ layer: hold BOTH middle thumbs together (combo).
+// EDIT/APP: hold left BSPC -> EDIT, hold right BSPC -> APP (WEDIT/WAPP on Win).
 //
 // Adapted from GEIGEIGEIST's default + wmertens' TextBlade keyd layout.
 // Original GEIST keymap preserved at totem.keymap.geist-default.bak
@@ -78,7 +79,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LGUI A  &mt LALT R  &mt LCTRL S &mt LSHFT T &kp D           &kp H       &mt RSHFT N &mt RCTRL E &mt RALT I  &mt RGUI O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt EDIT BSPC &lt SYM SPACE &lt SYM SPACE &kp BSPC  &kp RET
+                                        &kp TAB     &lt EDIT BSPC &lt SYM SPACE &lt SYM SPACE &lt APP BSPC &kp RET
             >;
         };
 
@@ -112,12 +113,12 @@
             >;
         };
 
-        app_layer {         // -- MAC app/window nav --
+        app_layer {         // -- MAC app/window nav; app-switch L/R on R/T, vol+/-/mute on U/E/, --
             label = "APP";
             bindings = <
-                &trans      &trans      &trans      &trans      &trans          &kp LG(N)   &kp LG(LS(TAB)) &kp LG(TAB) &kp LG(GRAVE) &kp LG(LS(W))
-                &kp LG(SPACE) &trans    &trans      &trans      &trans          &kp LG(T)   &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &kp LG(W) &kp LG(LS(T))
-    &trans      &trans      &trans      &trans      &trans      &trans          &kp LG(LBKT) &kp LG(RBKT) &kp LC(UP) &kp LG(Q)   &trans      &trans
+                &trans      &trans      &trans      &trans      &trans          &kp LG(N)   &kp LG(LS(TAB)) &kp C_VOL_UP &kp LG(GRAVE) &kp LG(LS(W))
+                &kp LG(SPACE) &kp LG(LS(TAB)) &trans &kp LG(TAB) &trans          &kp LG(T)   &kp LG(LS(LBKT)) &kp C_VOL_DN &kp LG(W) &kp LG(LS(T))
+    &trans      &trans      &trans      &trans      &trans      &trans          &kp LG(LBKT) &kp LG(RBKT) &kp C_MUTE &kp LG(Q)   &trans      &trans
                                         &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
@@ -128,7 +129,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LCTRL A &mt LALT R  &mt LGUI S  &mt LSHFT T &kp D           &kp H       &mt RSHFT N &mt RGUI E  &mt RALT I  &mt RCTRL O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt WEDIT BSPC &lt SYM SPACE &lt SYM SPACE &kp BSPC &kp RET
+                                        &kp TAB     &lt WEDIT BSPC &lt SYM SPACE &lt SYM SPACE &lt WAPP BSPC &kp RET
             >;
         };
 
@@ -142,12 +143,12 @@
             >;
         };
 
-        wapp_layer {        // -- WINDOWS app/window nav --
+        wapp_layer {        // -- WINDOWS app/window nav; app-switch L/R on R/T, vol+/-/mute on U/E/, --
             label = "WAPP";
             bindings = <
-                &trans      &trans      &trans      &trans      &trans          &kp LC(N)   &kp LG(TAB) &kp LA(TAB) &kp LA(LS(TAB)) &kp LA(F4)
-                &kp LG(S)   &trans      &trans      &trans      &trans          &kp LC(T)   &kp LC(LS(TAB)) &kp LC(TAB) &kp LC(W) &kp LC(LS(T))
-    &trans      &trans      &trans      &trans      &trans      &trans          &kp LA(LEFT) &kp LA(RIGHT) &kp LG(D) &kp LA(F4)  &trans      &trans
+                &trans      &trans      &trans      &trans      &trans          &kp LC(N)   &kp LG(TAB) &kp C_VOL_UP &kp LA(LS(TAB)) &kp LA(F4)
+                &kp LG(S)   &kp LA(LS(TAB)) &trans &kp LA(TAB)  &trans          &kp LC(T)   &kp LC(LS(TAB)) &kp C_VOL_DN &kp LC(W) &kp LC(LS(T))
+    &trans      &trans      &trans      &trans      &trans      &trans          &kp LA(LEFT) &kp LA(RIGHT) &kp C_MUTE &kp LA(F4)  &trans      &trans
                                         &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
