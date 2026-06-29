@@ -2,9 +2,10 @@
 // TOTEM keymap — Colemak base + home-row mods
 // Mac + Windows layouts with per-device Bluetooth profiles
 //
-// Profiles 0,1,2 -> Mac layout   (MacBook / iPad / spare Apple device)
-// Profiles 3,4   -> Windows layout
-// Each profile key (ADJ top row) switches the BT device AND loads the matching OS layout.
+// Profiles 0,1,2 -> Mac/iOS layout   (left inner-3 top keys)
+// Profiles 3,4,5 -> Windows layout    (right inner-3 top keys)
+// Each profile key (ADJ) switches the BT device AND loads the matching OS layout.
+// ADJ layer: hold BOTH middle thumbs together (combo).
 //
 // Adapted from GEIGEIGEIST's default + wmertens' TextBlade keyd layout.
 // Original GEIST keymap preserved at totem.keymap.geist-default.bak
@@ -39,6 +40,23 @@
             key-positions = <0 1>;
             bindings = <&kp ESC>;
         };
+        combo_adj {                       // both middle thumbs (held) -> ADJ
+            timeout-ms = <50>;
+            key-positions = <33 36>;
+            bindings = <&mo ADJ>;
+        };
+        combo_emdash {                    // SYM: _ + -  ->  em dash (Mac: Opt+Shift+-)
+            timeout-ms = <50>;
+            key-positions = <22 23>;
+            layers = <SYM>;
+            bindings = <&kp LA(LS(MINUS))>;
+        };
+        combo_endash {                    // SYM: = + _  ->  en dash (Mac: Opt+-)
+            timeout-ms = <50>;
+            key-positions = <21 22>;
+            layers = <SYM>;
+            bindings = <&kp LA(MINUS)>;
+        };
     };
 
     macros {
@@ -48,6 +66,7 @@
         p2_mac: p2_mac { compatible = "zmk,behavior-macro"; #binding-cells = <0>; bindings = <&bt BT_SEL 2 &to BASE>; };
         p3_win: p3_win { compatible = "zmk,behavior-macro"; #binding-cells = <0>; bindings = <&bt BT_SEL 3 &to WIN>;  };
         p4_win: p4_win { compatible = "zmk,behavior-macro"; #binding-cells = <0>; bindings = <&bt BT_SEL 4 &to WIN>;  };
+        p5_win: p5_win { compatible = "zmk,behavior-macro"; #binding-cells = <0>; bindings = <&bt BT_SEL 5 &to WIN>;  };
     };
 
     keymap {
@@ -59,7 +78,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LGUI A  &mt LALT R  &mt LCTRL S &mt LSHFT T &kp D           &kp H       &mt RSHFT N &mt RCTRL E &mt RALT I  &mt RGUI O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp DEL   &lt EDIT TAB  &lt SYM SPACE   &kp RET   &lt APP ESC   &kp BSPC
+                                        &kp TAB     &lt EDIT BSPC &lt SYM SPACE &lt SYM SPACE &kp BSPC  &kp RET
             >;
         };
 
@@ -69,24 +88,24 @@
                 &trans      &trans      &trans      &trans      &trans          &kp LG(X)   &kp LA(LEFT) &kp UP     &kp LA(RIGHT) &kp LG(A)
                 &trans      &kp LSHFT   &trans      &trans      &trans          &kp LG(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LG(Z)
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LG(V)   &kp LG(LEFT) &kp LG(P)  &kp LG(RIGHT) &trans    &trans
-                                        &trans      &trans      &mo ADJ         &trans      &trans      &trans
+                                        &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
 
-        sym_layer {         // -- symbols + numbers (shared by both OSes) --
+        sym_layer {         // -- numpad + brackets (shared by both OSes) --
             label = "SYM";
             bindings = <
-                &kp N1      &kp N2      &kp N3      &kp N4      &kp N5          &kp N6      &kp N7      &kp N8      &kp N9      &kp N0
-                &kp EXCL    &kp AT      &kp HASH    &kp DLLR    &kp PRCNT       &kp CARET   &kp AMPS    &kp ASTRK   &kp LPAR    &kp RPAR
-    &kp BSLH    &kp GRAVE   &kp TILDE   &kp UNDER   &kp MINUS   &kp PLUS        &kp EQUAL   &kp LBKT    &kp RBKT    &kp LBRC    &kp RBRC    &kp PIPE
-                                        &trans      &mo ADJ     &trans          &trans      &trans      &trans
+                &kp CARET   &kp TILDE   &kp LBKT    &kp RBKT    &kp LESS_THAN   &kp GREATER_THAN &kp N7  &kp N8      &kp N9      &kp N0
+                &kp EXCL    &kp AT      &kp HASH    &kp DLLR    &kp LPAR        &kp RPAR    &kp N4      &kp N5      &kp N6      &kp PIPE
+    &kp BSLH    &kp EQUAL   &kp UNDER   &kp MINUS   &kp AMPS    &kp LBRC        &kp RBRC    &kp N1      &kp N2      &kp N3      &kp DOT     &kp ASTRK
+                                        &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
 
-        adjust_layer {      // -- system + bluetooth (shared) --
+        adjust_layer {      // -- system + bluetooth (shared); enter via both middle thumbs --
             label = "ADJ";
             bindings = <
-                &p0_mac     &p1_mac     &p2_mac     &p3_win     &p4_win         &trans      &kp F7      &kp F8      &kp F9      &kp F12
+                &trans      &trans      &p0_mac     &p1_mac     &p2_mac         &p3_win     &p4_win     &p5_win     &kp F9      &kp F12
                 &sys_reset  &bootloader &bt BT_CLR  &to BASE    &to WIN         &trans      &kp F4      &kp F5      &kp F6      &kp F11
     &trans      &out OUT_TOG &bt BT_NXT &bt BT_PRV  &trans      &trans          &trans      &kp F1      &kp F2      &kp F3      &kp F10     &trans
                                         &trans      &trans      &trans          &trans      &trans      &trans
@@ -99,7 +118,7 @@
                 &trans      &trans      &trans      &trans      &trans          &kp LG(N)   &kp LG(LS(TAB)) &kp LG(TAB) &kp LG(GRAVE) &kp LG(LS(W))
                 &kp LG(SPACE) &trans    &trans      &trans      &trans          &kp LG(T)   &kp LG(LS(LBKT)) &kp LG(LS(RBKT)) &kp LG(W) &kp LG(LS(T))
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LG(LBKT) &kp LG(RBKT) &kp LC(UP) &kp LG(Q)   &trans      &trans
-                                        &trans      &mo ADJ     &trans          &trans      &trans      &trans
+                                        &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
 
@@ -109,7 +128,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LCTRL A &mt LALT R  &mt LGUI S  &mt LSHFT T &kp D           &kp H       &mt RSHFT N &mt RGUI E  &mt RALT I  &mt RCTRL O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp DEL  &lt WEDIT TAB  &lt SYM SPACE   &kp RET  &lt WAPP ESC   &kp BSPC
+                                        &kp TAB     &lt WEDIT BSPC &lt SYM SPACE &lt SYM SPACE &kp BSPC &kp RET
             >;
         };
 
@@ -119,7 +138,7 @@
                 &trans      &trans      &trans      &trans      &trans          &kp LC(X)   &kp LC(LEFT) &kp UP     &kp LC(RIGHT) &kp LC(A)
                 &trans      &kp LSHFT   &trans      &trans      &trans          &kp LC(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LC(Z)
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LC(V)   &kp HOME    &kp LC(P)   &kp END     &trans      &trans
-                                        &trans      &trans      &mo ADJ         &trans      &trans      &trans
+                                        &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
 
@@ -129,7 +148,7 @@
                 &trans      &trans      &trans      &trans      &trans          &kp LC(N)   &kp LG(TAB) &kp LA(TAB) &kp LA(LS(TAB)) &kp LA(F4)
                 &kp LG(S)   &trans      &trans      &trans      &trans          &kp LC(T)   &kp LC(LS(TAB)) &kp LC(TAB) &kp LC(W) &kp LC(LS(T))
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LA(LEFT) &kp LA(RIGHT) &kp LG(D) &kp LA(F4)  &trans      &trans
-                                        &trans      &mo ADJ     &trans          &trans      &trans      &trans
+                                        &trans      &trans      &trans          &trans      &trans      &trans
             >;
         };
     };
