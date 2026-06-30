@@ -34,6 +34,18 @@
 };
 
 / {
+    behaviors {
+        // balanced layer-tap: quick tap = the key; hold + tap another key = ADJ.
+        // Used on the Enter thumb so profile-switching is reliable without a timed hold.
+        adj_lt: adj_lt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
         combo_esc {                       // Q + W -> Esc
@@ -80,7 +92,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LCTRL S &mt LGUI T  &kp D           &kp H       &mt RGUI N  &mt RCTRL E &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt SYM SPACE &lt EDIT BSPC &lt APP BSPC &lt SYM SPACE &lt ADJ RET
+                                        &kp TAB     &lt SYM SPACE &lt EDIT BSPC &lt APP BSPC &lt SYM SPACE &adj_lt ADJ RET
             >;
         };
 
@@ -130,7 +142,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LGUI S  &mt LCTRL T &kp D           &kp H       &mt RCTRL N &mt RGUI E  &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt SYM SPACE &lt WEDIT BSPC &lt WAPP BSPC &lt SYM SPACE &lt ADJ RET
+                                        &kp TAB     &lt SYM SPACE &lt WEDIT BSPC &lt WAPP BSPC &lt SYM SPACE &adj_lt ADJ RET
             >;
         };
 
