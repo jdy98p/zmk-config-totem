@@ -5,7 +5,7 @@
 // Profiles 0,1,2 -> Mac/iOS layout   (left inner-3 top keys)
 // Profiles 3,4,5 -> Windows layout    (right inner-3 top keys)
 // Each profile key (ADJ) switches the BT device AND loads the matching OS layout.
-// ADJ layer: hold BOTH middle thumbs together (combo).
+// ADJ layer: hold BOTH middle thumbs (the SPACE keys) together (combo).
 // EDIT/APP: hold left BSPC -> EDIT, hold right BSPC -> APP (WEDIT/WAPP on Win).
 //
 // Adapted from GEIGEIGEIST's default + wmertens' TextBlade keyd layout.
@@ -85,7 +85,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LCTRL S &mt LGUI T  &kp D           &kp H       &mt RGUI N  &mt RCTRL E &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt EDIT BSPC &lt SYM SPACE &lt SYM SPACE &lt APP BSPC &kp RET
+                                        &kp TAB     &lt SYM SPACE &lt EDIT BSPC &lt APP BSPC &lt SYM SPACE &kp RET
             >;
         };
 
@@ -93,7 +93,7 @@
             label = "EDIT";
             bindings = <
                 &trans      &trans      &trans      &trans      &trans          &kp LG(X)   &kp LA(LEFT) &kp UP     &kp LA(RIGHT) &kp LG(A)
-                &trans      &kp LSHFT   &trans      &trans      &trans          &kp LG(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LG(Z)
+                &kp LSHFT   &trans      &trans      &trans      &trans          &kp LG(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LG(Z)
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LG(V)   &kp LG(LEFT) &kp LG(P)  &kp LG(RIGHT) &trans    &trans
                                         &trans      &trans      &trans          &trans      &trans      &trans
             >;
@@ -135,7 +135,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LGUI S  &mt LCTRL T &kp D           &kp H       &mt RCTRL N &mt RGUI E  &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt WEDIT BSPC &lt SYM SPACE &lt SYM SPACE &lt WAPP BSPC &kp RET
+                                        &kp TAB     &lt SYM SPACE &lt WEDIT BSPC &lt WAPP BSPC &lt SYM SPACE &kp RET
             >;
         };
 
@@ -143,7 +143,7 @@
             label = "WEDIT";
             bindings = <
                 &trans      &trans      &trans      &trans      &trans          &kp LC(X)   &kp LC(LEFT) &kp UP     &kp LC(RIGHT) &kp LC(A)
-                &trans      &kp LSHFT   &trans      &trans      &trans          &kp LC(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LC(Z)
+                &kp LSHFT   &trans      &trans      &trans      &trans          &kp LC(C)   &kp LEFT    &kp DOWN    &kp RIGHT   &kp LC(Z)
     &trans      &trans      &trans      &trans      &trans      &trans          &kp LC(V)   &kp HOME    &kp LC(P)   &kp END     &trans      &trans
                                         &trans      &trans      &trans          &trans      &trans      &trans
             >;
