@@ -5,7 +5,7 @@
 // Profiles 0,1,2 -> Mac/iOS layout   (left inner-3 top keys)
 // Profiles 3,4,5 -> Windows layout    (right inner-3 top keys)
 // Each profile key (ADJ) switches the BT device AND loads the matching OS layout.
-// ADJ layer: hold BOTH middle thumbs (the SPACE keys) together (combo).
+// ADJ layer: hold the right-outer thumb (RET) -> ADJ, then tap a profile key.
 // EDIT/APP: hold left BSPC -> EDIT, hold right BSPC -> APP (WEDIT/WAPP on Win).
 //
 // Adapted from GEIGEIGEIST's default + wmertens' TextBlade keyd layout.
@@ -40,11 +40,6 @@
             timeout-ms = <50>;
             key-positions = <0 1>;
             bindings = <&kp ESC>;
-        };
-        combo_adj {                       // both middle thumbs (held) -> ADJ
-            timeout-ms = <50>;
-            key-positions = <33 36>;
-            bindings = <&mo ADJ>;
         };
         combo_emdash {                    // SYM: _ + -  ->  em dash (Mac: Opt+Shift+-)
             timeout-ms = <50>;
@@ -85,7 +80,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LCTRL S &mt LGUI T  &kp D           &kp H       &mt RGUI N  &mt RCTRL E &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt SYM SPACE &lt EDIT BSPC &lt APP BSPC &lt SYM SPACE &kp RET
+                                        &kp TAB     &lt SYM SPACE &lt EDIT BSPC &lt APP BSPC &lt SYM SPACE &lt ADJ RET
             >;
         };
 
@@ -109,7 +104,7 @@
             >;
         };
 
-        adjust_layer {      // -- system + bluetooth (shared); enter via both middle thumbs --
+        adjust_layer {      // -- system + bluetooth (shared); enter by holding the RET thumb --
             label = "ADJ";
             bindings = <
                 &trans      &trans      &p0_mac     &p1_mac     &p2_mac         &p3_win     &p4_win     &p5_win     &kp F9      &kp F12
@@ -135,7 +130,7 @@
                 &kp Q       &kp W       &kp F       &kp P       &kp G           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
                 &mt LSHFT A &mt LALT R  &mt LGUI S  &mt LCTRL T &kp D           &kp H       &mt RCTRL N &mt RGUI E  &mt RALT I  &mt RSHFT O
     &kp Q       &kp Z       &kp X       &kp C       &kp V       &kp B           &kp K       &kp M       &kp COMMA   &kp DOT     &kp FSLH    &kp BSLH
-                                        &kp TAB     &lt SYM SPACE &lt WEDIT BSPC &lt WAPP BSPC &lt SYM SPACE &kp RET
+                                        &kp TAB     &lt SYM SPACE &lt WEDIT BSPC &lt WAPP BSPC &lt SYM SPACE &lt ADJ RET
             >;
         };
 
